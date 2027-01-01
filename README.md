@@ -116,6 +116,8 @@ wget -N https://gitlab.com/fscarmen/warp/-/raw/main/menu.sh && bash menu.sh
 | `PROXY_USER` | `proxy` | Socks5/HTTP 代理连接用户名 |
 | `PROXY_PASS` | `888888` | Socks5/HTTP 代理连接密码 |
 
+> **使用 wrangler 部署时请注意**：`wrangler deploy` 会用 `wrangler.toml` 的 `[vars]` 覆盖 Dashboard 中配置的环境变量。请使用 `wrangler secret put WEB_USER` / `wrangler secret put WEB_PASS` / `wrangler secret put PROXY_USER` / `wrangler secret put PROXY_PASS` 配置凭证，不要把真实凭证写进 `wrangler.toml`；否则可能出现浏览器反复弹出 Basic Auth 登录框（实际是部署后凭证被重置成了默认值）。
+
 5. 进入 **Quick edit**（快速编辑），将本仓库提供的 `src/index.js` 或 `worker.js` 全量代码粘贴覆盖，点击 **Save and Deploy**。
 
 ### 第三步：纳管 VPS 节点
